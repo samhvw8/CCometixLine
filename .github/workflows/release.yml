@@ -13,6 +13,7 @@ permissions:
 jobs:
   build:
     name: Build for ${{ matrix.target }}
+    if: github.repository == 'Haleclipse/CCometixLine'
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
