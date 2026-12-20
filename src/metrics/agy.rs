@@ -103,7 +103,11 @@ pub(super) fn metrics() -> Vec<Metric> {
                     "Antigravity tasks",
                     "Running background tasks and artifacts in Antigravity",
                     IconKey::Tools,
-                    ["[{tasks} task][ · {artifacts} art]", "[{tasks}t][ {artifacts}a]", "{total}"],
+                    [
+                        "[{tasks} task][ · {artifacts} art]",
+                        "[{tasks}t][ {artifacts}a]",
+                        "{total}",
+                    ],
                     &["tasks", "artifacts", "total"],
                 )
             },
@@ -162,7 +166,11 @@ fn sandbox(ctx: &Ctx, _: &Options) -> Option<Reading> {
     if ctx.input.sandbox.as_ref().and_then(|s| s.enabled) != Some(true) {
         return None;
     }
-    Some(Reading::default().set("label", "sandbox").set("short", "sbx"))
+    Some(
+        Reading::default()
+            .set("label", "sandbox")
+            .set("short", "sbx"),
+    )
 }
 
 fn subagents(ctx: &Ctx, _: &Options) -> Option<Reading> {
@@ -268,7 +276,10 @@ mod tests {
         }"#;
         assert_eq!(render_metric(agy, "agy.state").as_deref(), Some("working"));
         assert_eq!(render_metric(agy, "agy.mode").as_deref(), Some("Plan"));
-        assert_eq!(render_metric(agy, "agy.sandbox").as_deref(), Some("sandbox"));
+        assert_eq!(
+            render_metric(agy, "agy.sandbox").as_deref(),
+            Some("sandbox")
+        );
         assert_eq!(
             render_metric(agy, "agy.subagents").as_deref(),
             Some("1/2 sub")

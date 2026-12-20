@@ -438,16 +438,10 @@ impl Input {
             return;
         }
         if self.session_id.as_deref().is_none_or(str::is_empty) {
-            self.session_id = self
-                .conversation_id
-                .clone()
-                .filter(|s| !s.is_empty());
+            self.session_id = self.conversation_id.clone().filter(|s| !s.is_empty());
         }
         if self.session_name.as_deref().is_none_or(str::is_empty) {
-            self.session_name = self
-                .conversation_title
-                .clone()
-                .filter(|s| !s.is_empty());
+            self.session_name = self.conversation_title.clone().filter(|s| !s.is_empty());
         }
         if self.effort.is_none()
             && let Some(level) = self
@@ -602,7 +596,8 @@ fn agy_quota_to_rate_limits(
         if k.contains("weekly") || k.contains("7d") || k.contains("week") {
             return false;
         }
-        b.reset_in_seconds.is_some_and(|s| s > 0.0 && s <= 6.0 * 3600.0)
+        b.reset_in_seconds
+            .is_some_and(|s| s > 0.0 && s <= 6.0 * 3600.0)
     };
 
     let is_seven_day = |key: &str, b: &AgyQuotaBucket| -> bool {
@@ -776,7 +771,10 @@ mod tests {
             input.effort.as_ref().and_then(|e| e.level.as_deref()),
             Some("medium")
         );
-        assert_eq!(input.cost.as_ref().and_then(|c| c.total_cost_usd), Some(0.4213));
+        assert_eq!(
+            input.cost.as_ref().and_then(|c| c.total_cost_usd),
+            Some(0.4213)
+        );
         assert_eq!(input.terminal_width, Some(111));
 
         let rl = input.rate_limits.as_ref().unwrap();
